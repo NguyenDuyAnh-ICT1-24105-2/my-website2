@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thư viện ảnh tương tác</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #fafafa;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      margin: 20px 0;
+    }
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+    }
+    .gallery img {
+      width: 200px;
+      height: 150px;
+      object-fit: cover;
+      border: 3px solid #ccc;
+      border-radius: 8px;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .gallery img:focus {
+      outline: 3px solid #007BFF;
+      transform: scale(1.05);
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+      border-color: #007BFF;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Thư viện ảnh tương tác</h1>
+  <div class="gallery" id="gallery">
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=400" alt="Phong cảnh núi non" />
+    <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=400" alt="Chú chó nâu dễ thương" />
+    <img src="https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=400" alt="Thành phố buổi tối" />
+    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=400" alt="Cánh đồng hoa vàng" />
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400" alt="Bãi biển lúc hoàng hôn" />
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400" alt="Rừng cây mùa thu" />
+  </div>
+
+  <script>
+    window.onload = initGallery;
+    function initGallery() {
+      const images = document.querySelectorAll(".gallery img");
+      for (let i = 0; i < images.length; i++) {
+        const img = images[i];
+        img.setAttribute("tabindex", i + 1);
+        console.log(`tabindex ${i + 1}: ${img.alt}`);
+        img.addEventListener("mouseover", () => {
+          console.log(`mouseover: ${img.alt}`);
+          img.style.borderColor = "blue";
+        });
+        img.addEventListener("mouseleave", () => {
+          console.log(`mouseleave: ${img.alt}`);
+          img.style.borderColor = "#ccc";
+        });
+        img.addEventListener("focus", () => {
+          console.log(`focus: ${img.alt}`);
+          img.style.borderColor = "green";
+        });
+        img.addEventListener("blur", () => {
+          console.log(`blur: ${img.alt}`);
+          img.style.borderColor = "#ccc";
+        });
+      }
+    }
+  </script>
+</body>
+</html>
